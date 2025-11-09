@@ -1,4 +1,4 @@
-from service_http_client import ServiceHTTPClient
+from services.service_http_client import ServiceHTTPClient
 
 
 class FoodIngredientService:

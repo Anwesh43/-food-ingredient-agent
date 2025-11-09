@@ -1,4 +1,4 @@
-from food_ingredient_service import FoodIngredientService
+from services.food_ingredient_service import FoodIngredientService
 import time
 
 fis = FoodIngredientService()
