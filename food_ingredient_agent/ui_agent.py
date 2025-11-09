@@ -15,14 +15,8 @@ fis = FoodIngredientService()
 async def onMessage(message: cl.Message):
     content = message.content
     output = runSync(content)
-    imgContent = ""
-    try:
-        image_resp = requests.get(content.food_image)
-        img_bytes = image_resp.content
-        imgContent = img_bytes
-    except:
-        print("Image Error")
-    await cl.Message(content=output.instructions, image=cl.Image(content=imgContent)).send()
+    print("Output", output)
+    await cl.Message(content=output).send()
 
 
 @cl.set_starters

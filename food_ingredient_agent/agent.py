@@ -22,7 +22,7 @@ Get food recipe for a food item
 """
 
 
-agent = Agent(model="ollama:qwen3:8b", system_prompt=SYSTEM_PROMPT, output_type=FoodRecipe,
+agent = Agent(model="ollama:qwen3:8b", system_prompt=SYSTEM_PROMPT,
               tools=[getFoodItemsForAreaTool, getFoodItemsForCategoryTool, getRecipeForFoodTool, getFoodItemForCategoryAndAreaTool])
 
 
