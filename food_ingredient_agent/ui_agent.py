@@ -17,7 +17,7 @@ async def onMessage(message: cl.Message):
     output = runSync(content)
     imgContent = ""
     try:
-        image_resp = requests.get(content.image)
+        image_resp = requests.get(content.food_image)
         img_bytes = image_resp.content
         imgContent = img_bytes
     except:

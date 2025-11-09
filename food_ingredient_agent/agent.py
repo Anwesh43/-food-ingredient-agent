@@ -1,5 +1,5 @@
 from pydantic_ai import Agent
-from tools import getFoodItemsForAreaTool, getFoodItemsForCategoryTool, getRecipeForFoodTool, getFoodItemForCategoryAndAreaTool, Ingredient
+from tools import getFoodItemsForAreaTool, getFoodItemsForCategoryTool, getRecipeForFoodTool, getFoodItemForCategoryAndAreaTool, FoodRecipe
 import sys
 import time
 from dotenv import load_dotenv
@@ -22,13 +22,7 @@ Get food recipe for a food item
 """
 
 
-class AgentResult(BaseModel):
-    instructions: str
-    ingredients: List[Ingredient]
-    image: str
-
-
-agent = Agent(model="ollama:qwen3:8b", system_prompt=SYSTEM_PROMPT,
+agent = Agent(model="ollama:qwen3:8b", system_prompt=SYSTEM_PROMPT, output_type=FoodRecipe,
               tools=[getFoodItemsForAreaTool, getFoodItemsForCategoryTool, getRecipeForFoodTool, getFoodItemForCategoryAndAreaTool])
 
 
