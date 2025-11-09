@@ -19,7 +19,7 @@ Get food items common to both area and category
 Get food recipe for a food item
 """
 
-agent = Agent(model="openai:gpt-4o", system_prompt=SYSTEM_PROMPT,
+agent = Agent(model="ollama:qwen3:8b", system_prompt=SYSTEM_PROMPT,
               tools=[getFoodItemsForAreaTool, getFoodItemsForCategoryTool, getRecipeForFoodTool, getFoodItemForCategoryAndAreaTool])
 
 
