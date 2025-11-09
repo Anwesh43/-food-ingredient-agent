@@ -7,16 +7,24 @@ class FoodIngredientService:
             "https://www.themealdb.com/api/json/v1/1")
 
     def getFoodItemsForArea(self, area: str):
-        return self.client.getCall(f"filter.php?a={area}")
+        foodResp = self.client.getCall(f"filter.php?a={area}")
+        return foodResp["meals"]
 
     def getFoodItemsForCategory(self, category: str):
-        return self.client.getCall(f"filter.php?c={category}")
+        foodResp = self.client.getCall(f"filter.php?c={category}")
+        return foodResp["meals"]
 
-    def getIngredientsForFoodId(self, foodId: str):
-        return self.client.getCall(f"lookup.php?i={foodId}")
+    def getRecipeForFood(self, foodId: str):
+        foodResp = self.client.getCall(f"lookup.php?i={foodId}")
+        if len(foodResp["meals"]) == 0:
+            return {}
+        return foodResp["meals"][0]
 
     def getAllCategories(self):
-        return self.client.getCall("list.php?c=list")
+        foodResp = self.client.getCall("list.php?c=list")
+        return foodResp["meals"]
 
     def getAllAreas(self):
-        return self.client.getCall("list.php?a=list")
+        foodResp = self.client.getCall("list.php?a=list")
+
+        return foodResp["meals"]
