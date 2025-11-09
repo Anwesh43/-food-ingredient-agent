@@ -1,8 +1,10 @@
 from pydantic_ai import Agent
-from tools import getFoodItemsForAreaTool, getFoodItemsForCategoryTool, getRecipeForFoodTool, getFoodItemForCategoryAndAreaTool
+from tools import getFoodItemsForAreaTool, getFoodItemsForCategoryTool, getRecipeForFoodTool, getFoodItemForCategoryAndAreaTool, Ingredient
 import sys
 import time
 from dotenv import load_dotenv
+from pydantic import BaseModel
+from typing import List
 
 load_dotenv()
 
@@ -18,6 +20,13 @@ Get food items common to both area and category
 ## `getRecipeForFoodTool`
 Get food recipe for a food item
 """
+
+
+class AgentResult(BaseModel):
+    instructions: str
+    ingredients: List[Ingredient]
+    image: str
+
 
 agent = Agent(model="ollama:qwen3:8b", system_prompt=SYSTEM_PROMPT,
               tools=[getFoodItemsForAreaTool, getFoodItemsForCategoryTool, getRecipeForFoodTool, getFoodItemForCategoryAndAreaTool])
